@@ -1,4 +1,5 @@
 "use client";
+import CONSTANTS from "@/lib/constants";
 import { logout } from "@/lib/directus";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
@@ -14,7 +15,7 @@ export default function LogoutPage() {
         console.error("Logout failed:", error);
       } finally {
         // Always redirect to login page
-        router.replace("/login");
+        router.replace(CONSTANTS.ROUTES.LOGIN);
       }
     };
 

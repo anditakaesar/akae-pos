@@ -1,5 +1,6 @@
 import { createDirectus, rest, authentication, readMe, readItems } from "@directus/sdk";
-import { User } from "@/types/user";
+import { User, UserFields } from "@/types/user";
+import CONSTANTS from "@/lib/constants";
 
 if (!process.env.NEXT_PUBLIC_DIRECTUS_URL) {
     throw new Error('NEXT_PUBLIC_DIRECTUS_URL environment variable is not set');
@@ -18,12 +19,12 @@ export async function login(email: string, password: string): Promise<User> {
     const token = await directus.getToken();
 
     if (token) {
-        localStorage.setItem('directus_token', token)
+        localStorage.setItem(CONSTANTS.COOKIES.DIRECTUS_TOKEN, token)
     }
 
     const user = await directus.request(
         readMe({
-            fields: ['id', 'email', 'role', 'branch'],
+            fields: UserFields,
         })
     ) as User;
 
@@ -32,7 +33,7 @@ export async function login(email: string, password: string): Promise<User> {
 
 export function restoreToken() {
     if (typeof window !== 'undefined') {
-        const token = localStorage.getItem('directus_token');
+        const token = localStorage.getItem(CONSTANTS.COOKIES.DIRECTUS_TOKEN);
         if (token) {
             directus.setToken(token);
         }
@@ -47,7 +48,7 @@ export async function logout() {
     } finally {
         // Always clear the token regardless of API success
         if (typeof window !== 'undefined') {
-            localStorage.removeItem('directus_token');
+            localStorage.removeItem(CONSTANTS.COOKIES.DIRECTUS_TOKEN);
             // Clear the token from directus instance
             directus.setToken(null);
         }
@@ -71,7 +72,7 @@ export async function fetchStocksByBranch(branchId: string) {
 export async function getCurrentUser(): Promise<User>  {
     return await directus.request(
         readMe({
-            fields: ['id', 'email', 'role', 'branch'],
+            fields: UserFields,
         })
     ) as User;
 }

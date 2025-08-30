@@ -1,7 +1,10 @@
 "use client"
 import { useState, useEffect } from "react";
-import { directus, login, restoreToken } from "@/lib/directus";
+import { login, restoreToken } from "@/lib/directus";
 import { useRouter } from "next/navigation";
+import CONSTANTS from "@/lib/constants";
+
+const { DASHBOARD } = CONSTANTS.ROUTES
 
 export default function LoginPage() {
   const router = useRouter();
@@ -12,9 +15,9 @@ export default function LoginPage() {
     // Check if user is already logged in
     const checkAuth = async () => {
       restoreToken(); // Restore token if it exists
-      const token = localStorage.getItem("directus_token");
+      const token = localStorage.getItem(CONSTANTS.COOKIES.DIRECTUS_TOKEN);
       if (token) {
-        router.push("/dashboard");
+        router.push(DASHBOARD);
       }
     };
     checkAuth();
@@ -24,7 +27,7 @@ export default function LoginPage() {
     e.preventDefault();
     try {
       await login(email, password);
-      router.push("/dashboard");
+      router.push(DASHBOARD);
     } catch (error) {
       console.error("Login failed:", error);
       alert("Login failed. Please check your credentials.");

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { restoreToken } from '@/lib/directus';
+import CONSTANTS from '@/lib/constants';
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
     const router = useRouter();
@@ -9,9 +10,9 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
     useEffect(() => {
         const checkAuth = () => {
             restoreToken();
-            const token = localStorage.getItem('directus_token');
+            const token = localStorage.getItem(CONSTANTS.COOKIES.DIRECTUS_TOKEN);
             if (!token) {
-                router.push('/login');
+                router.push(CONSTANTS.ROUTES.LOGIN);
                 return;
             }
             setIsAuthenticated(true);

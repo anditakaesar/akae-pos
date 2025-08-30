@@ -4,3 +4,5 @@ export interface User {
     role: string;
     branch: string;
 }
+
+export const UserFields : string[] = ['id', 'email', 'role', 'branch'];
