@@ -1,3 +1,4 @@
+"use client";
 import { getCurrentUser } from "@/lib/directus";
 import { useEffect, useState } from "react";
 import AuthLayout from "@/components/AuthLayout";

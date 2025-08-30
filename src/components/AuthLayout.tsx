@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useRouter } from 'next/router';
+import { useRouter } from 'next/navigation';
 import { restoreToken } from '@/lib/directus';
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
