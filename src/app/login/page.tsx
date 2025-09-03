@@ -12,7 +12,17 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
 
   useEffect(() => {
-    // Check if user is already logged in
+    const fetchDevCredentials = async () => {
+      try {
+        const response = await fetch('/api/dev-credentials');
+        const data = await response.json();
+        setEmail(data.email);
+        setPassword(data.password);
+      } catch (error) {
+        console.error('Failed to fetch dev credentials:', error);
+      }
+    };
+
     const checkAuth = async () => {
       restoreToken(); // Restore token if it exists
       const token = localStorage.getItem(CONSTANTS.COOKIES.DIRECTUS_TOKEN);
@@ -20,6 +30,8 @@ export default function LoginPage() {
         router.push(DASHBOARD);
       }
     };
+
+    fetchDevCredentials();
     checkAuth();
   }, [router]);
 
