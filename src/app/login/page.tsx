@@ -14,7 +14,7 @@ export default function LoginPage() {
   useEffect(() => {
     const fetchDevCredentials = async () => {
       try {
-        const response = await fetch('/api/dev-credentials');
+        const response = await fetch('/api/dev/credentials');
         const data = await response.json();
         setEmail(data.email);
         setPassword(data.password);
