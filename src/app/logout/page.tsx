@@ -1,6 +1,5 @@
 "use client";
 import CONSTANTS from "@/lib/constants";
-import { logout } from "@/lib/directus";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
@@ -10,11 +9,10 @@ export default function LogoutPage() {
   useEffect(() => {
     const handleLogout = async () => {
       try {
-        await logout();
+        await fetch("/api/auth/logout", { method: "POST" });
       } catch (error) {
         console.error("Logout failed:", error);
       } finally {
-        // Always redirect to login page
         router.replace(CONSTANTS.ROUTES.LOGIN);
       }
     };
