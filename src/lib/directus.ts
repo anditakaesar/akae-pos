@@ -1,5 +1,5 @@
 import { createDirectus, rest, authentication, readMe, readItems } from "@directus/sdk";
-import { User, UserFields } from "@/types/user";
+import { User, UserFields, LoginResponse } from "@/types/user";
 import CONSTANTS from "@/lib/constants";
 
 if (!process.env.NEXT_PUBLIC_DIRECTUS_URL) {
@@ -10,23 +10,20 @@ const directus = createDirectus(process.env.NEXT_PUBLIC_DIRECTUS_URL)
     .with(authentication('json'))
     .with(rest());
 
-export async function login(email: string, password: string): Promise<User> {
+export async function login(email: string, password: string): Promise<LoginResponse> {
     await directus.login({
         email,
         password,
     });
 
     const token = await directus.getToken();
-
-    if (token) {
-        localStorage.setItem(CONSTANTS.COOKIES.DIRECTUS_TOKEN, token)
-    }
-
     const user = await directus.request(
         readMe({
             fields: UserFields,
         })
-    ) as User;
+    ) as LoginResponse;
+
+    user.token = token!;
 
     return user;
 }

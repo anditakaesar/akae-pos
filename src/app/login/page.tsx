@@ -1,6 +1,5 @@
-"use client"
+"use client";
 import { useState, useEffect } from "react";
-import { login, restoreToken } from "@/lib/directus";
 import { useRouter } from "next/navigation";
 import CONSTANTS from "@/lib/constants";
 
@@ -23,23 +22,22 @@ export default function LoginPage() {
       }
     };
 
-    const checkAuth = async () => {
-      restoreToken(); // Restore token if it exists
-      const token = localStorage.getItem(CONSTANTS.COOKIES.DIRECTUS_TOKEN);
-      if (token) {
-        router.push(DASHBOARD);
-      }
-    };
-
     fetchDevCredentials();
-    checkAuth();
   }, [router]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      await login(email, password);
-      router.push(DASHBOARD);
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({email, password }),
+      });
+      if (res.ok) {
+        router.push(DASHBOARD);
+      } else {
+        alert("Login failed");
+      }
     } catch (error) {
       console.error("Login failed:", error);
       alert("Login failed. Please check your credentials.");
