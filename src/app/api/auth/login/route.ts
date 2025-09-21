@@ -1,9 +1,17 @@
 import { login } from "@/lib/directus";
+import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 
 export async function POST(req: Request) {
-  const { email, password } = await req.json();
+  const csrfHeader = req.headers.get("X-CSRF-Token");
+  const cookieStore = await cookies();
+  const csrfCookie = cookieStore.get("csrf_token")?.value;
 
+  if (!csrfHeader || csrfHeader !== csrfCookie) {
+    return NextResponse.json({ "message": "forbidden" }, { status: 403 });
+  }
+
+  const { email, password } = await req.json();
   const loginRes = await login(email, password);
 
   const res = NextResponse.json({ok: true});

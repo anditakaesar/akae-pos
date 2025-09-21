@@ -4,13 +4,12 @@ import { CustomMiddleware } from "./chain";
 export function withCookiesMiddleware(next: CustomMiddleware): CustomMiddleware {
   return async (request: NextRequest, event: NextFetchEvent, response: NextResponse) => {
     const token = request.cookies.get("access_token")?.value;
-    console.log("COOKIES_TOKEN", token);
 
     // Protect /dashboard 
     if (request.nextUrl.pathname.startsWith("/dashboard")) {
       if (!token) {
         const url = new URL("/login", request.url);
-        url.searchParams.set("next", request.nextUrl.pathname); // return-to param
+        // url.searchParams.set("next", request.nextUrl.pathname); // return-to param
         return NextResponse.redirect(url);
       }
     }
@@ -22,6 +21,6 @@ export function withCookiesMiddleware(next: CustomMiddleware): CustomMiddleware 
       }
     }
 
-    return next(request, event, response); // 👈 continue the chain
+    return next(request, event, response);
   };
 }

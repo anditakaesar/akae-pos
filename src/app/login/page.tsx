@@ -28,10 +28,14 @@ export default function LoginPage() {
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
+      const csrfToken = document.cookie
+        .split("; ")
+        .find((row) => row.startsWith("csrf_token="))
+        ?.split("=")[1];
       const res = await fetch("/api/auth/login", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({email, password }),
+        headers: { "Content-Type": "application/json", "X-CSRF-Token": csrfToken ?? "" },
+        body: JSON.stringify({ email, password }),
       });
       if (res.ok) {
         router.push(DASHBOARD);
